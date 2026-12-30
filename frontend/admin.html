@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Price Wise admin</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui;max-width:720px;margin:auto;padding:16px}input,button{font:inherit;padding:10px;margin:4px 0}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap}</style>
+<h1>Price Wise admin</h1><p id="m" role="status"></p><form id="f"><input name="email" type="email" placeholder="Admin email" required><input name="password" type="password" placeholder="Password" required><input name="code" inputmode="numeric" placeholder="Authenticator code" required><button>Log in</button></form>
+<div id="d" hidden><button id="r">Refresh</button> <button id="o">Log out</button><h2>Users</h2><div id="u"></div><h2>Health and security</h2><pre id="s"></pre></div>
+<script src="config.js"></script><script>
+let t='';const $=i=>document.getElementById(i);
+async function api(p,b){const r=await fetch(API+'/api/admin/'+p,{method:b?'POST':'GET',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:b&&JSON.stringify(b)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
+const run=f=>async e=>{e?.preventDefault();$('m').textContent='';try{await f(e)}catch(x){$('m').textContent=x.message}};
+async function load(){const {users,...s}=await api('stats');$('s').textContent=JSON.stringify(s,null,1);$('u').replaceChildren(...users.map(u=>{const p=document.createElement('p');p.textContent=u.login+(u.disabled?' (disabled) ':' ');for(const a of [u.disabled?'enable':'disable','delete']){const b=document.createElement('button');b.textContent=a;b.onclick=run(async()=>{if(a==='delete'&&b.textContent===a){b.textContent='tap again to delete';return}await api('user',{id:u.id,action:a});await load()});p.append(b,' ')}return p}))}
+$('f').onsubmit=run(async e=>{t=(await api('login',Object.fromEntries(new FormData(e.target)))).token;e.target.reset();e.target.hidden=true;$('d').hidden=false;await load()});
+$('r').onclick=run(load);$('o').onclick=run(async()=>{await api('logout',{});location.reload()});
+</script>

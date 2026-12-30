@@ -1,0 +1,1 @@
+{"name":"price-wise-api","private":true,"scripts":{"start":"node server.js","test":"node test.js"},"dependencies":{"express":"^5.1.0","pg":"^8.13.0"},"engines":{"node":">=20"}}

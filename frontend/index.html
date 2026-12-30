@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f0ff">
+<meta name="description" content="Compare product prices across shopping apps and find the best verified deal with Price Wise.">
+<title>Price Wise — Search Smart. Shop Better.</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ff;
+  --surface:#ffffff;
+  --surface-soft:#efeaff;
+  --ink:#140f3b;
+  --muted:#67608d;
+  --line:#e5ddfc;
+  --purple:#5e22f0;
+  --purple2:#8e3bf7;
+  --pink:#d946ef;
+  --lavender:#ece5ff;
+  --green:#16a34a;
+  --green-pill:#19a94b;
+  --green-soft:#e8f8ee;
+  --red:#ef4444;
+  --blue:#2563eb;
+  --amber:#f59e0b;
+  --shadow-card:0 6px 18px rgba(74,34,173,.08);
+  --shadow-soft:0 4px 14px rgba(74,34,173,.06);
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg:#120e22;
+  --surface:#1d1733;
+  --surface-soft:#282045;
+  --ink:#f6f3ff;
+  --muted:#b5acd1;
+  --line:#382f5b;
+  --purple:#a984ff;
+  --purple2:#c58dff;
+  --lavender:#2e2450;
+  --green-soft:rgba(34,197,94,.16);
+  --shadow-card:0 8px 24px rgba(0,0,0,.32);
+  --shadow-soft:0 4px 16px rgba(0,0,0,.24);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  margin:0;
+  background:radial-gradient(circle at 80% 0%,rgba(192,132,252,.18),transparent 38%),radial-gradient(circle at 12% 20%,rgba(167,139,250,.15),transparent 36%),var(--bg);
+  color:var(--ink);
+  font:15px/1.45 Figtree,system-ui,-apple-system,sans-serif;
+  overflow-x:hidden;
+  min-height:100dvh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--purple);font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+img{max-width:100%;display:block}
+svg.ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+main{max-width:1120px;margin:0 auto;padding:14px 14px 112px}
+
+/* HEADER — matches reference screenshot */
+.topbar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+  position:relative;
+  z-index:20;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  cursor:pointer;
+}
+.brand-logo{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  flex-shrink:0;
+}
+.brand-text{min-width:0}
+.brand h1{
+  font-size:1.38rem;
+  line-height:1.02;
+  margin:0;
+  font-weight:800;
+  letter-spacing:-.55px;
+  white-space:nowrap;
+  color:var(--ink);
+}
+.brand h1 span{color:var(--purple)}
+.brand small{
+  display:block;
+  color:var(--ink);
+  opacity:.72;
+  font-size:.7rem;
+  font-weight:600;
+  white-space:nowrap;
+  margin-top:1px;
+}
+.top-actions{
+  margin-left:auto;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  position:relative;
+}
+.bell-btn{
+  width:40px;
+  height:40px;
+  border:0;
+  background:transparent;
+  color:var(--purple);
+  display:grid;
+  place-items:center;
+  position:relative;
+  border-radius:50%;
+  transition:background .15s ease;
+}
+.bell-btn:hover{background:var(--lavender)}
+.bell-btn svg.ico{width:24px;height:24px;stroke-width:2.1}
+.notif-badge{
+  position:absolute;
+  top:2px;
+  right:2px;
+  min-width:18px;
+  height:18px;
+  padding:0 4px;
+  border-radius:99px;
+  background:#ef2d56;
+  color:#fff;
+  font-size:.66rem;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  border:2px solid var(--bg);
+}
+.avatar-trigger{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  border:0;
+  background:transparent;
+  padding:2px;
+  color:var(--ink);
+}
+.avatar-circle{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#5e22f0,#7c3aed);
+  color:#fff;
+  font-weight:800;
+  font-size:.98rem;
+  display:grid;
+  place-items:center;
+  box-shadow:0 4px 12px rgba(94,34,240,.30);
+}
+.avatar-caret{width:14px;height:14px;color:var(--ink);opacity:.7}
+
+/* Popovers */
+.popover{
+  position:absolute;
+  top:48px;
+  right:0;
+  width:min(320px,calc(100vw - 24px));
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 18px 44px rgba(45,18,111,.18);
+  padding:12px;
+  z-index:40;
+  animation:popIn .16s ease;
+}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.popover-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:4px 4px 10px;
+  border-bottom:1px solid var(--line);
+}
+.popover-head b{font-size:.94rem}
+.link-btn{border:0;background:transparent;color:var(--purple);font-size:.76rem;font-weight:700;padding:4px 6px}
+.notif-list{list-style:none;margin:8px 0 0;padding:0;max-height:260px;overflow:auto;display:grid;gap:8px}
+.notif-item{padding:10px 12px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--line);font-size:.82rem;line-height:1.35}
+.notif-item.unread{border-color:var(--purple)}
+.notif-item small{display:block;color:var(--muted);margin-top:2px;font-size:.72rem}
+.menu-list{display:grid;gap:4px;margin-top:4px}
+.menu-item{width:100%;border:0;background:transparent;color:var(--ink);display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;font-size:.88rem;font-weight:600;text-align:left}
+.menu-item:hover{background:var(--surface-soft);color:var(--purple)}
+.menu-item.danger{color:#be123c}
+
+/* SEARCH BAR — clean pill bar with purple scanner icon */
+.top-search{flex:1;max-width:600px}
+.search-wrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:4px 12px 4px 15px;
+  border-radius:99px;
+  background:rgba(255,255,255,.86);
+  border:1.5px solid #dfd6fb;
+  box-shadow:var(--shadow-soft);
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+[data-theme=dark] .search-wrap{background:var(--surface);border-color:var(--line)}
+.search-wrap:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px rgba(94,34,240,.13)}
+.search-ico{color:#786f9e;display:grid;place-items:center}
+.search-wrap input{
+  flex:1;
+  min-width:0;
+  border:0!important;
+  outline:none!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  color:var(--ink);
+  padding:8px 0!important;
+  font-size:.93rem;
+}
+.search-wrap input::placeholder{color:#7a729c}
+.search-scan-btn{
+  border:0;
+  background:transparent;
+  color:var(--purple);
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.search-scan-btn:hover{background:var(--lavender)}
+.search-scan-btn svg.ico{width:21px;height:21px}
+
+#msg{color:var(--purple);font-weight:600;font-size:.86rem;min-height:0;margin:0 2px 8px}
+#msg:empty{display:none}
+
+/* HERO BANNER — deep indigo-violet with glowing pink swooshes & inner dots */
+.hero{
+  position:relative;
+  overflow:hidden;
+  min-height:208px;
+  border-radius:22px;
+  padding:22px 22px 28px;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 72% 84%,rgba(232,121,249,.65) 0%,transparent 36%),
+    radial-gradient(circle at 86% 24%,rgba(168,85,247,.55) 0%,transparent 40%),
+    linear-gradient(118deg,#1f1266 0%,#3a1ea8 48%,#6d35e8 100%);
+  box-shadow:0 14px 32px rgba(64,24,158,.24);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  width:210px;
+  height:90px;
+  right:14px;
+  bottom:-20px;
+  border-radius:50%;
+  border:2px solid rgba(240,171,252,.55);
+  box-shadow:0 0 24px rgba(232,121,249,.55);
+  transform:rotate(-8deg);
+  pointer-events:none;
+}
+.hero-slides{flex:1;min-width:0;position:relative;z-index:2}
+.hero-slide{display:none;animation:fadeSlide .28s ease}
+.hero-slide.active{display:block}
+@keyframes fadeSlide{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.hero h2{
+  font-size:clamp(1.52rem,3.6vw,2.55rem);
+  line-height:1.06;
+  margin:0 0 8px;
+  font-weight:800;
+  letter-spacing:-.75px;
+}
+.hero h2 em{font-style:normal;color:#cdbaff}
+.hero p{
+  margin:0 0 15px;
+  color:rgba(244,240,255,.92);
+  font-size:.82rem;
+  font-weight:500;
+  line-height:1.35;
+}
+.primary{
+  border:0;
+  border-radius:99px;
+  padding:9px 18px;
+  background:linear-gradient(95deg,#4f46e5,#d946ef);
+  color:#fff;
+  font-weight:700;
+  font-size:.82rem;
+  box-shadow:0 6px 18px rgba(217,70,239,.38);
+  transition:transform .15s ease;
+}
+.primary:hover{transform:translateY(-1px)}
+.hero-media{
+  position:relative;
+  flex:0 0 180px;
+  width:180px;
+  height:160px;
+  display:grid;
+  place-items:center;
+  z-index:2;
+}
+.hero-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+  mix-blend-mode:lighten;
+  mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 100%);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 100%);
+}
+.hero-tag{
+  position:absolute;
+  top:10px;
+  left:4px;
+  padding:5px 8px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#ff3b5c,#e11d48);
+  color:#fff;
+  font-weight:800;
+  font-size:.76rem;
+  transform:rotate(-16deg);
+  box-shadow:0 6px 16px rgba(225,29,72,.45);
+}
+/* Carousel Dots INSIDE Hero Banner */
+.hero-dots{
+  position:absolute;
+  left:50%;
+  bottom:10px;
+  transform:translateX(-50%);
+  display:flex;
+  gap:6px;
+  z-index:3;
+}
+.hero-dot{
+  width:7px;
+  height:7px;
+  padding:0;
+  border:0;
+  border-radius:99px;
+  background:rgba(255,255,255,.42);
+  transition:width .2s ease,background .2s ease;
+}
+.hero-dot.active{width:18px;background:#fff}
+
+/* Section Heads */
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:18px 2px 9px;
+}
+.section-head h2{
+  font-size:1.06rem;
+  font-weight:800;
+  margin:0;
+  letter-spacing:-.25px;
+}
+.view-all{
+  border:0;
+  background:transparent;
+  color:var(--purple);
+  font-size:.82rem;
+  font-weight:700;
+  padding:3px 4px;
+}
+
+/* POPULAR CATEGORIES — rounded clean white cards */
+#cats{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:2px 2px 8px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+#cats::-webkit-scrollbar{display:none}
+.cat{
+  flex:0 0 68px;
+  padding:8px 4px 7px;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow-soft);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  color:var(--ink);
+  font-size:.66rem;
+  font-weight:700;
+  line-height:1.12;
+  text-align:center;
+  transition:transform .15s ease,border-color .15s ease;
+}
+.cat:hover{transform:translateY(-2px);border-color:rgba(94,34,240,.35)}
+.cat-icon{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  background:#f5f2ff;
+  display:grid;
+  place-items:center;
+  font-size:1.4rem;
+}
+[data-theme=dark] .cat-icon{background:var(--lavender)}
+.cat.active{
+  border-color:var(--purple);
+  background:linear-gradient(145deg,#5e22f0,#8e3bf7);
+  color:#fff;
+}
+.cat.active .cat-icon{background:rgba(255,255,255,.2)}
+
+/* BEST DEALS FOR YOU — 3 clean tall cards with TOP-RIGHT GREEN badge */
+#best-deals-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+  margin-bottom:8px;
+}
+.deal-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:9px 8px 10px;
+  box-shadow:var(--shadow-card);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  min-width:0;
+  position:relative;
+}
+.deal-badge{
+  position:absolute;
+  top:7px;
+  right:7px;
+  padding:2px 7px;
+  border-radius:99px;
+  background:var(--green-pill);
+  color:#fff;
+  font-size:.62rem;
+  font-weight:800;
+  z-index:2;
+}
+.deal-visual{
+  width:100%;
+  height:92px;
+  border-radius:12px;
+  background:var(--surface);
+  display:grid;
+  place-items:center;
+  font-size:2.9rem;
+  margin-bottom:6px;
+  overflow:hidden;
+}
+.deal-visual img{width:100%;height:100%;object-fit:contain;padding:4px}
+.deal-name{
+  font-size:.76rem;
+  font-weight:800;
+  line-height:1.22;
+  margin:0 0 6px;
+  color:var(--ink);
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  min-height:2.44em;
+}
+.deal-prices{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-top:auto;
+}
+.deal-old{font-size:.68rem;color:#8e86aa;text-decoration:line-through;font-weight:600}
+.deal-low{font-size:.96rem;font-weight:800;color:var(--purple)}
+.deal-btn{
+  margin-top:8px;
+  width:100%;
+  border:0;
+  border-radius:99px;
+  padding:7px 6px;
+  background:linear-gradient(100deg,#5e22f0,#7c3aed);
+  color:#fff;
+  font-size:.69rem;
+  font-weight:700;
+  box-shadow:0 4px 10px rgba(94,34,240,.25);
+}
+.deal-btn:hover{filter:brightness(1.07)}
+
+/* UNIFIED TRUST STRIP — matches reference lavender bar with vertical dividers */
+.trust-strip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:center;
+  background:#ebe5fc;
+  border:1px solid #dfd5fa;
+  border-radius:16px;
+  padding:11px 6px;
+  margin:14px 0 18px;
+}
+[data-theme=dark] .trust-strip{background:var(--surface);border-color:var(--line)}
+.trust{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:0 6px;
+  min-width:0;
+}
+.trust+.trust{border-left:1px solid rgba(94,34,240,.16)}
+.trust-ico{font-size:1.35rem;flex-shrink:0;line-height:1}
+.trust b{display:block;font-size:.7rem;font-weight:800;line-height:1.15;color:var(--ink)}
+.trust small{display:block;font-size:.62rem;color:var(--muted);line-height:1.15}
+
+/* EKTA AI LARGE PILL BANNER — overlapping avatar left + glowing circular mic right */
+.ekta-home-banner{
+  position:relative;
+  width:calc(100% - 8px);
+  margin:22px 4px 18px;
+  padding:13px 14px 13px 94px;
+  min-height:84px;
+  border:0;
+  border-radius:999px;
+  text-align:left;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  color:#fff;
+  background:
+    radial-gradient(circle at 14% 50%,rgba(232,121,249,.65),transparent 45%),
+    linear-gradient(100deg,#7c3aed 0%,#6528e8 52%,#a855f7 100%);
+  box-shadow:0 12px 30px rgba(94,34,240,.32),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.ekta-home-banner:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(94,34,240,.38)}
+.ekta-banner-avatar{
+  position:absolute;
+  left:4px;
+  bottom:0;
+  width:84px;
+  height:92px;
+  border-radius:42px 42px 36px 36px;
+  overflow:hidden;
+  border:2.5px solid rgba(255,255,255,.8);
+  box-shadow:0 8px 20px rgba(45,18,111,.35);
+  background:#ede9fe;
+}
+.ekta-banner-avatar img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.ekta-banner-copy{flex:1;min-width:0}
+.ekta-banner-title{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:1.18rem;
+  font-weight:800;
+  line-height:1.05;
+}
+.ekta-banner-title .spark{color:#fde047}
+.ekta-banner-sub{
+  font-size:.7rem;
+  color:rgba(255,255,255,.9);
+  margin:2px 0 6px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.ekta-banner-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:4px 11px;
+  border-radius:99px;
+  background:rgba(255,255,255,.24);
+  backdrop-filter:blur(6px);
+  color:#fff;
+  font-size:.69rem;
+  font-weight:700;
+  border:1px solid rgba(255,255,255,.3);
+}
+.ekta-banner-mic{
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,.92);
+  background:linear-gradient(145deg,#7c3aed,#5e22f0);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  box-shadow:0 0 0 6px rgba(216,180,254,.45),0 8px 20px rgba(45,18,111,.35);
+  animation:micPulse 2.4s ease-in-out infinite;
+}
+@keyframes micPulse{
+  0%,100%{box-shadow:0 0 0 5px rgba(216,180,254,.45),0 8px 20px rgba(45,18,111,.35)}
+  50%{box-shadow:0 0 0 10px rgba(216,180,254,.18),0 8px 22px rgba(45,18,111,.4)}
+}
+
+/* Comparison Explorer Section */
+.toolbar{display:grid;grid-template-columns:1fr auto;gap:10px;margin:10px 0}
+.toolbar select,.filter-input,input{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 13px}
+.toolbar select{width:100%;box-shadow:var(--shadow-soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.soft-btn{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-soft);border-radius:14px;padding:9px 13px;color:var(--ink);font-size:.82rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.soft-btn:hover{border-color:var(--purple);color:var(--purple)}
+.go{background:linear-gradient(110deg,#5e22f0,#8e3bf7);color:#fff!important;border:0;border-radius:14px;padding:11px 18px;font-weight:700;box-shadow:0 6px 16px rgba(94,34,240,.25)}
+#filters{margin:8px 0 12px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-soft)}
+#filters summary{font-weight:700;cursor:pointer;color:var(--purple)}
+#filters input:not([type=checkbox]){width:100%;margin:8px 0 4px}
+input[type=checkbox]{width:auto;margin:0 6px 0 0;accent-color:var(--purple)}
+
+#list{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+article.prod-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-card);border-radius:20px;padding:14px;min-width:0;position:relative}
+article.prod-card h2{font-size:.96rem;line-height:1.28;margin:4px 0}
+.product-visual{height:106px;border-radius:14px;background:var(--surface-soft);display:grid;place-items:center;font-size:3rem;margin-bottom:10px}
+.product-meta{color:var(--muted);font-size:.76rem}
+.price-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:8px}
+.best-price{font-size:1.38rem;color:var(--purple);font-weight:800}
+.orig-price{font-size:.82rem;color:var(--muted);text-decoration:line-through}
+.disc-pill{padding:2px 8px;border-radius:99px;background:var(--green-soft);color:var(--green);font-size:.7rem;font-weight:800}
+.best-caption{font-size:.73rem;color:var(--muted)}
+.store-count{display:inline-flex;background:var(--lavender);color:var(--purple);border-radius:99px;padding:4px 10px;font-size:.71rem;font-weight:700;margin:7px 0}
+.compare-toggle{display:block;width:100%;border:0;background:linear-gradient(100deg,#5e22f0,#7c3aed);color:#fff;border-radius:99px;padding:9px;margin-top:9px;font-weight:700;text-align:center;list-style:none;cursor:pointer;font-size:.84rem}
+.compare-toggle::-webkit-details-marker{display:none}
+.save-btn{position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--purple);font-size:1.05rem;display:grid;place-items:center;z-index:2}
+.store-line{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.83rem}
+.store-line b{white-space:nowrap}
+.lowest{color:var(--green);font-size:.69rem;font-weight:800}
+.disclaimer{background:var(--surface-soft);border-radius:12px;padding:9px 10px;color:var(--muted);font-size:.73rem;margin-top:10px}
+.down{border-radius:14px;padding:12px;margin-top:10px;background:var(--surface-soft)}
+#feed{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin:12px 0;box-shadow:var(--shadow-soft)}
+#feed h2{font-size:.94rem;margin:6px 0}
+#feed ul{padding-left:18px;margin:4px 0 8px;color:var(--muted);font-size:.84rem}
+#cam video{width:100%;border-radius:18px;border:2px solid var(--purple)}
+#more{display:block;margin:16px auto}
+
+/* Modal Sheets */
+.sheet-backdrop{position:fixed;inset:0;z-index:50;background:rgba(20,12,48,.46);backdrop-filter:blur(5px);display:grid;place-items:end center;padding:14px}
+.sheet{width:min(680px,100%);max-height:82dvh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 24px 60px rgba(20,10,55,.32);animation:sheetUp .2s ease}
+@keyframes sheetUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-head h3{margin:0;font-size:1.12rem}
+.all-cats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.all-cats-grid .cat{flex:unset;min-height:84px;width:100%}
+
+/* Login & Profile */
+#login{max-width:400px;margin:34px auto;padding:28px 22px;border-radius:26px;text-align:center;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-card)}
+#login label{display:block;text-align:left;margin:8px 4px;color:var(--muted);font-size:.85rem}
+#login input:not([type=checkbox]){width:100%;margin:7px 0}
+#login .row button{flex:1 1 45%;background:var(--surface-soft);border:1px solid var(--line);border-radius:12px;padding:9px;color:var(--ink);font-size:.82rem;font-weight:600}
+#me article{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow-card)}
+#me input{width:100%;margin:6px 0}
+
+/* Compact Floating Ekta Button (OTHER PAGES ONLY, hidden on #home) */
+#ekta-float{
+  position:fixed;
+  z-index:25;
+  right:max(16px,env(safe-area-inset-right));
+  bottom:calc(84px + env(safe-area-inset-bottom));
+  width:58px;
+  height:58px;
+  border:3px solid #fff;
+  border-radius:50%;
+  background:linear-gradient(145deg,#a14bff,#5c1bdc);
+  color:#fff;
+  box-shadow:0 8px 24px rgba(109,44,231,.45),0 0 0 5px rgba(139,82,237,.16);
+  display:grid;
+  place-items:center;
+  padding:0;
+}
+#ekta-float img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#ekta-float small{position:absolute;right:66px;white-space:nowrap;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--ink);font-size:.71rem;font-weight:800;box-shadow:var(--shadow-soft)}
+
+/* Full-screen Ekta AI Chat */
+#style{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 10%,rgba(196,181,253,.38),var(--bg) 48%);padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow:auto}
+.ekta-shell{max-width:760px;min-height:calc(100dvh - 32px);margin:auto;display:flex;flex-direction:column}
+.ekta-head{display:flex;align-items:center;gap:10px;padding:6px 0 14px;border-bottom:1px solid var(--line)}
+.ekta-head h2{margin:0;font-size:1.15rem}
+.ekta-head small{color:var(--muted)}
+.ekta-head>div:nth-child(3){flex:1}
+.ekta-avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid var(--purple);flex-shrink:0}
+.ekta-avatar img{width:100%;height:100%;object-fit:cover}
+.ekta-stage{text-align:center;padding:16px 0 8px}
+.ekta-face{width:108px;height:108px;margin:auto;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 12px 30px rgba(108,54,197,.22)}
+.ekta-face img{width:100%;height:100%;object-fit:cover}
+.ekta-stage h2{margin:10px 0 0;color:var(--purple);font-size:1.45rem}
+.ekta-stage p{color:var(--muted);margin:4px 0;font-size:.88rem}
+.ekta-suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px auto;max-width:600px}
+.ekta-suggestions button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:11px;font-weight:700;font-size:.82rem;box-shadow:var(--shadow-soft)}
+#chat{width:100%;flex:1;max-width:760px;margin:8px auto;overflow:auto;max-height:38dvh}
+#chat .down[data-role=user]{margin-left:auto;max-width:86%;background:color-mix(in srgb,var(--purple) 14%,var(--surface))}
+#chat .down[data-role=model]{margin-right:auto;max-width:92%;background:var(--surface);border:1px solid var(--line)}
+.ekta-compose{position:sticky;bottom:0;max-width:760px;margin:10px auto 0;display:flex;gap:8px;align-items:center;width:100%;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-card)}
+.ekta-compose input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;margin:0!important;padding:8px 6px}
+.ekta-note{max-width:760px;margin:8px auto;font-size:.72rem;color:var(--muted);text-align:center}
+
+/* 5-Item Bottom Navigation (clean white bar with purple underline on active item) */
+nav{
+  position:fixed;
+  z-index:30;
+  left:0;
+  right:0;
+  bottom:0;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  box-shadow:0 -8px 24px rgba(56,24,128,.08);
+}
+[data-theme=dark] nav{background:rgba(29,23,51,.96)}
+nav button{
+  border:0;
+  background:transparent;
+  color:#4b4568;
+  padding:4px 2px 6px;
+  font-size:.69rem;
+  font-weight:700;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  position:relative;
+}
+[data-theme=dark] nav button{color:var(--muted)}
+nav button.on{color:var(--purple)}
+nav button.on::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  width:28px;
+  height:3px;
+  border-radius:99px;
+  background:var(--purple);
+}
+nav button svg.ico{width:21px;height:21px}
+
+#splash{position:fixed;inset:0;z-index:90;display:grid;place-content:center;justify-items:center;gap:10px;background:var(--bg);font-size:1.45rem;font-weight:800;animation:out .3s .85s forwards}
+@keyframes out{to{opacity:0;visibility:hidden}}
+
+/* Responsive */
+@media(max-width:780px){
+  main{padding:12px 12px 92px}
+  .topbar{flex-wrap:wrap;gap:8px}
+  .brand{flex:1}
+  .top-search{order:3;flex-basis:100%;max-width:none}
+  .hero{padding:18px 14px 26px;min-height:186px}
+  .hero-media{flex:0 0 132px;width:132px;height:132px}
+  #list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .all-cats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:460px){
+  .hero-media{flex:0 0 116px;width:116px;height:118px}
+  .hero-tag{font-size:.64rem;padding:4px 6px}
+  .deal-visual{height:76px;font-size:2.35rem}
+  .deal-name{font-size:.67rem;min-height:2.4em}
+  .deal-old{font-size:.6rem}
+  .deal-low{font-size:.82rem}
+  .deal-btn{font-size:.62rem;padding:6px 4px}
+  .deal-badge{font-size:.54rem;padding:2px 5px}
+  .trust{flex-direction:column;gap:3px;text-align:center}
+  .trust b{font-size:.64rem}
+  .trust small{font-size:.56rem}
+  .ekta-home-banner{padding:11px 10px 11px 86px;min-height:76px}
+  .ekta-banner-avatar{width:76px;height:84px}
+  .ekta-banner-mic{width:54px;height:54px}
+  .ekta-banner-title{font-size:1.08rem}
+}
+</style>
+</head>
+<body>
+<div id="splash"><img src="logo.svg" width="76" alt="Price Wise">Price Wise</div>
+
+<main>
+  <!-- HEADER -->
+  <header class="topbar" id="topbar">
+    <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="Go to Price Wise Home">
+      <img class="brand-logo" src="logo.svg" alt="Price Wise logo">
+      <div class="brand-text">
+        <h1>Price <span>Wise</span></h1>
+        <small>Search Smart. Shop Better.</small>
+      </div>
+    </div>
+
+    <form id="search" class="top-search" role="search">
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <input id="q" list="sug" aria-label="Search products to compare" placeholder="Search for products, brands...">
+        <datalist id="sug"></datalist>
+        <button type="button" class="search-scan-btn" id="search-scan" aria-label="Scan barcode" title="Scan barcode">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M4 12h16"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <div class="top-actions">
+      <button class="bell-btn" id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-badge" id="notif-count" hidden>0</span>
+      </button>
+      <button class="avatar-trigger" id="profile-shortcut" type="button" aria-label="Account menu" aria-expanded="false">
+        <span class="avatar-circle" id="avatar-letter">A</span>
+        <svg class="avatar-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <!-- Notifications Popover -->
+      <div class="popover" id="notif-panel" hidden>
+        <div class="popover-head">
+          <b>Notifications</b>
+          <button type="button" class="link-btn" id="notif-read">Mark all read</button>
+        </div>
+        <ul class="notif-list" id="notif-list"></ul>
+      </div>
+
+      <!-- Profile Dropdown -->
+      <div class="popover" id="profile-menu" hidden>
+        <div class="popover-head">
+          <b>My Account</b>
+          <button type="button" class="link-btn" id="theme">Toggle theme</button>
+        </div>
+        <div class="menu-list">
+          <button type="button" class="menu-item" id="menu-profile">👤 Profile &amp; Settings</button>
+          <button type="button" class="menu-item" id="menu-wishlist">♡ Saved / Wishlist</button>
+          <button type="button" class="menu-item" id="menu-ekta">✦ Ask Ekta AI</button>
+          <button type="button" class="menu-item danger" id="menu-logout">↪ Log out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <p id="msg" role="status" aria-live="polite"></p>
+
+  <!-- AUTH (unchanged logic) -->
+  <form id="login">
+    <img src="logo.svg" width="64" alt="Price Wise" style="margin:0 auto 8px">
+    <h2 id="title" style="margin:0 0 10px"></h2>
+    <input name="id" inputmode="email" autocomplete="username" aria-label="Email or phone" placeholder="Email or phone number" required>
+    <input name="code" inputmode="numeric" autocomplete="one-time-code" aria-label="Code" placeholder="6-digit code">
+    <input name="password" type="password" aria-label="Password" placeholder="Password (8+ characters)" minlength="8">
+    <label><input type="checkbox" id="peek">Show password</label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <div id="ts"></div>
+    <button class="go" style="width:100%;margin-top:8px"></button>
+    <div class="row">
+      <button type="button" data-m="register">Create account</button>
+      <button type="button" data-m="otp">Log in with a code</button>
+      <button type="button" data-m="forgot">Forgot password?</button>
+      <button type="button" data-m="login">Back to log in</button>
+    </div>
+  </form>
+
+  <!-- HOMEPAGE (matches reference screenshot!) -->
+  <section id="home" hidden>
+    <!-- Hero Carousel with inner dots -->
+    <div class="hero">
+      <div class="hero-slides">
+        <div class="hero-slide active" data-slide="0">
+          <h2>Smart Shopping<br>Made <em>Easy!</em></h2>
+          <p>Compare Prices • Find Best Deals<br>• Save More</p>
+          <button class="primary" id="hero-search" type="button">Start Shopping →</button>
+        </div>
+        <div class="hero-slide" data-slide="1">
+          <h2>Track Every<br><em>Verified Drop</em></h2>
+          <p>Listed price, delivery &amp; ratings side by side</p>
+          <button class="primary" id="hero-deals" type="button">View Best Deals →</button>
+        </div>
+        <div class="hero-slide" data-slide="2">
+          <h2>Scan &amp; Compare<br><em>In Seconds!</em></h2>
+          <p>Barcode scanner or product photo match</p>
+          <button class="primary" id="hero-scan" type="button">Open Scanner →</button>
+        </div>
+      </div>
+      <div class="hero-media" aria-hidden="true">
+        <span class="hero-tag">%</span>
+        <img class="hero-img" src="assets/hero-cart.jpg" alt="">
+      </div>
+      <div class="hero-dots" aria-label="Banner slides">
+        <button type="button" class="hero-dot active" data-dot="0" aria-label="Slide 1"></button>
+        <button type="button" class="hero-dot" data-dot="1" aria-label="Slide 2"></button>
+        <button type="button" class="hero-dot" data-dot="2" aria-label="Slide 3"></button>
+      </div>
+    </div>
+
+    <!-- Popular Categories -->
+    <div class="section-head">
+      <h2>🔥 Popular Categories</h2>
+      <button type="button" class="view-all" id="view-all-cats">View All →</button>
+    </div>
+    <div id="cats" role="tablist" aria-label="Product categories"></div>
+
+    <!-- Best Deals for You (3 visible cards) -->
+    <div id="best-deals-section">
+      <div class="section-head">
+        <h2>⚡ Best Deals for You</h2>
+        <button type="button" class="view-all" id="view-all-deals">View All →</button>
+      </div>
+      <div id="best-deals-grid"></div>
+    </div>
+
+    <!-- Unified Trust Strip -->
+    <div class="trust-strip">
+      <div class="trust">
+        <span class="trust-ico" aria-hidden="true" style="color:var(--green)">🛡️</span>
+        <div><b>100% Secure</b><small>Your Data is Safe</small></div>
+      </div>
+      <div class="trust">
+        <span class="trust-ico" aria-hidden="true" style="color:var(--blue)">🚚</span>
+        <div><b>Fast &amp; Reliable</b><small>Shopping Comparison</small></div>
+      </div>
+      <div class="trust">
+        <span class="trust-ico" aria-hidden="true" style="color:var(--amber)">⭐</span>
+        <div><b>Verified Data</b><small>Price History Tracking</small></div>
+      </div>
+    </div>
+
+    <!-- LARGE PILL-SHAPED EKTA AI BANNER (HOMEPAGE ONLY) -->
+    <button type="button" class="ekta-home-banner" id="ekta-banner" aria-label="Open Ekta AI assistant">
+      <div class="ekta-banner-avatar">
+        <img src="assets/ekta-avatar.jpg" alt="Ekta AI assistant">
+      </div>
+      <div class="ekta-banner-copy">
+        <div class="ekta-banner-title">Ekta <span class="spark" aria-hidden="true">✦</span></div>
+        <div class="ekta-banner-sub">Your Smart Shopping Assistant</div>
+        <span class="ekta-banner-cta">Tap to Chat →</span>
+      </div>
+      <span class="ekta-banner-mic" id="ekta-banner-mic" role="presentation" aria-hidden="true">
+        <svg class="ico" style="width:26px;height:26px" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+      </span>
+    </button>
+
+    <!-- Full Comparison Explorer -->
+    <div class="section-head" id="compare-anchor">
+      <h2 id="list-heading">Compare Store Prices</h2>
+      <small id="result-hint" style="color:var(--muted);font-size:.75rem">Across available stores</small>
+    </div>
+    <div class="toolbar">
+      <select id="sort" aria-label="Sort products">
+        <option value="total">Lowest total price</option>
+        <option value="discount">Biggest verified discount</option>
+        <option value="rating">Best seller rating</option>
+      </select>
+      <button class="soft-btn" id="filter-toggle" type="button">☷ Filters</button>
+    </div>
+    <details id="filters">
+      <summary>Refine comparison</summary>
+      <input id="brand" aria-label="Brand" placeholder="Brand">
+      <input id="max" type="number" min="0" aria-label="Highest total" placeholder="Maximum total price (₹)">
+      <label><input type="checkbox" id="stock"> In stock only</label>
+    </details>
+    <div class="row">
+      <button class="soft-btn" id="scan" type="button">▦ Scan barcode</button>
+      <button class="soft-btn" id="pick" type="button">▧ Barcode photo</button>
+      <button class="soft-btn" id="photo" type="button">◉ Identify product photo</button>
+    </div>
+    <div id="cam" hidden>
+      <video id="video" playsinline muted></video>
+      <div class="row"><button id="close" class="soft-btn" type="button">Close camera</button></div>
+    </div>
+    <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+    <div id="feed"></div>
+    <div id="list"></div>
+    <button id="more" class="go" hidden>Load more comparisons</button>
+  </section>
+
+  <!-- EKTA AI FULL-SCREEN ASSISTANT -->
+  <section id="style" hidden aria-label="Ekta AI assistant">
+    <div class="ekta-shell">
+      <div class="ekta-head">
+        <button type="button" id="ekta-back" class="soft-btn">← Back</button>
+        <div class="ekta-avatar"><img src="assets/ekta-avatar.jpg" alt="Ekta"></div>
+        <div><h2>Ekta</h2><small>Your smart price-comparison assistant</small></div>
+        <button type="button" id="voice-toggle" class="soft-btn" aria-pressed="true">🔊 Voice on</button>
+      </div>
+      <div class="ekta-stage">
+        <div class="ekta-face"><img src="assets/ekta-avatar.jpg" alt="Ekta AI"></div>
+        <h2>Hi, I'm Ekta!</h2>
+        <p>Ask me to compare products, understand price differences or find a better deal.</p>
+      </div>
+      <div class="ekta-suggestions">
+        <button type="button" data-ask="Help me compare two phones">📱 Compare two phones</button>
+        <button type="button" data-ask="How can I track a price drop?">📉 Track a price drop</button>
+        <button type="button" data-ask="What should I check before buying online?">🛡️ Smart buying tips</button>
+        <button type="button" data-ask="Find the lowest listed price in my results">🔎 Explain best price</button>
+      </div>
+      <div id="chat" aria-live="polite"></div>
+      <form id="ask" class="ekta-compose">
+        <input id="prompt" placeholder="Ask Ekta in Hindi, English or Hinglish…" autocomplete="off" required>
+        <button class="go">Send</button>
+        <button type="button" id="ekta-mic" class="soft-btn" aria-label="Speak to Ekta">🎙️</button>
+      </form>
+      <p class="ekta-note">Ekta only uses price and availability information returned by connected sources. Confirm final details on the retailer's site.</p>
+    </div>
+  </section>
+
+  <!-- PROFILE / ME -->
+  <section id="me" hidden>
+    <div class="section-head"><h2>My Price Wise</h2></div>
+    <article>
+      <h2>Recent searches</h2>
+      <ul id="hist"></ul>
+      <h2>Recently viewed</h2>
+      <ul id="seen"></ul>
+      <h2>Account settings</h2>
+      <form id="acct">
+        <input name="old" type="password" aria-label="Current password" placeholder="Current password" required>
+        <input name="next" type="password" aria-label="New password" placeholder="New password (8+ characters)">
+        <div class="row">
+          <button class="go">Change password</button>
+          <button type="button" id="del" class="soft-btn">Delete account</button>
+        </div>
+      </form>
+      <button id="bye" class="soft-btn" style="margin-top:8px">Log out</button>
+    </article>
+  </section>
+</main>
+
+<!-- All Categories Sheet -->
+<div class="sheet-backdrop" id="cats-sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="All Categories">
+    <div class="sheet-head">
+      <h3>All Categories</h3>
+      <button type="button" class="soft-btn" id="cats-sheet-close">Close</button>
+    </div>
+    <div class="all-cats-grid" id="all-cats-grid"></div>
+  </div>
+</div>
+
+<!-- Orders / Store Visits Sheet -->
+<div class="sheet-backdrop" id="orders-sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Orders and Store Visits">
+    <div class="sheet-head">
+      <h3>Orders &amp; Store Visits</h3>
+      <button type="button" class="soft-btn" id="orders-sheet-close">Close</button>
+    </div>
+    <div class="disclaimer" style="margin-top:0">
+      <b>Price Wise is a price comparison app</b> — not an online checkout store. Purchases and order tracking happen directly on the retailer's official site.
+    </div>
+    <h4 style="margin:14px 0 6px;font-size:.9rem">Recently viewed items</h4>
+    <ul id="orders-recent" style="padding-left:18px;color:var(--muted);font-size:.86rem"></ul>
+    <button type="button" class="go" id="orders-go-saved" style="width:100%;margin-top:12px">View Saved / Wishlist</button>
+  </div>
+</div>
+
+<!-- Compact Floating Ekta Button (ONLY on other pages, hidden on #home) -->
+<button id="ekta-float" type="button" aria-label="Open Ekta AI" hidden>
+  <img src="assets/ekta-avatar.jpg" alt="Ekta AI">
+  <small>Ask Ekta</small>
+</button>
+
+<!-- 5-Item Bottom Navigation -->
+<nav hidden aria-label="Main navigation">
+  <button type="button" data-v="home" class="on">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    Home
+  </button>
+  <button type="button" data-v="categories">
+    <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    Categories
+  </button>
+  <button type="button" data-v="deals">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+    Deals
+  </button>
+  <button type="button" data-v="saved">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.5 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg>
+    Wishlist
+  </button>
+  <button type="button" data-v="orders">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
+    Orders
+  </button>
+</nav>
+
+<script src="vendor/zxing-browser.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
